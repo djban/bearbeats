@@ -1,0 +1,15 @@
+{
+  "name": "bear-beats",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "waveforms": "node tools/waveforms.js",
+    "test": "node test/studio.test.js",
+    "test:browser": "node tools/check-browser.cjs"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "playwright-core": "1.51.1"
+  }
+}

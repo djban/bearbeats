@@ -1,22 +1,16 @@
-
-var audio = new Audio('../assets/sounds/Claves.wav'); 
-
-var interval;
-function tap() {
-	var bpm = document.getElementById("bpm").value;
-	console.log(bpm);
-	if (bpm == null || bpm == "") {
-		bpm = 60;
-	} 
-
-	interval = window.setInterval(playMet, 1000*(1/(bpm/60)));
-	console.log(bpm);
-
-	function playMet() {
-		audio.play();
-	}
+for (const link of document.querySelectorAll('nav a')) {
+  if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
 }
 
-function stop() {
-	window.clearInterval(interval);
+const layouts = document.querySelector('details');
+if (layouts) {
+  document.addEventListener('click', event => {
+    if (!layouts.contains(event.target)) layouts.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && layouts.open) {
+      layouts.open = false;
+      layouts.querySelector('summary').focus();
+    }
+  });
 }
